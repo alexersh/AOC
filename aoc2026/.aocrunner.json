@@ -6,15 +6,15 @@
     {
       "part1": {
         "solved": false,
-        "result": null,
+        "result": "164978112",
         "attempts": [],
-        "time": null
+        "time": 0.3894
       },
       "part2": {
         "solved": false,
-        "result": null,
+        "result": "115458408",
         "attempts": [],
-        "time": null
+        "time": 0.3415
       }
     },
     {
