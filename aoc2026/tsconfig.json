@@ -5,10 +5,10 @@
     "removeComments": true,
     "declaration": true,
     "outDir": "./dist",
+    "rootDir": ".",
     "preserveConstEnums": true,
     "strict": false,
     "allowSyntheticDefaultImports": true,
-    "moduleResolution": "node",
     "forceConsistentCasingInFileNames": true,
     "importHelpers": true
   },
