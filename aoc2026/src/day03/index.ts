@@ -1,44 +1,50 @@
 import run from "aocrunner";
 
-const parseInput = (rawInput: string) => rawInput.trim().split(/\r?\n/).map(r => r.split(''))
+const parseInput = (rawInput: string) =>
+  rawInput.trim().split(/\r?\n/);
 
-const part1 = (rawInput: string) => {
+const countSquares = (
+  rawInput: string,
+  includeRotated: boolean,
+) => {
   const matrix = parseInput(rawInput);
-  const maxDistance = matrix[0].length - 1;
-  const set = new Set<string>();
+  const height = matrix.length;
+  const width = matrix[0].length;
 
-  matrix.forEach((row, y) => row.forEach((cell, x) => {
-    if (cell === '#' && y + 1 < matrix.length) {
-      for (let distance = 1; distance <= maxDistance; distance++) {
-        (matrix[y]?.[x + distance] === '#'
-          && matrix[y + distance]?.[x] === '#'
-          && matrix[y + distance]?.[x + distance] === '#') ? set.add(`${x},${y}|${x + distance},${y}|${x},${y + distance}|${x + distance},${y + distance}`) : null
-      }
-    }
-  }))
+  let count = 0;
 
-  return set.size;
-};
+  matrix.forEach((row, y) => {
+    for (let x = 0; x < width; x++) {
+      if (row[x] !== '#') continue;
 
-const part2 = (rawInput: string) => {
-  const matrix = parseInput(rawInput);
-  const maxDistance = matrix[0].length - 1;
-  const set = new Set<string>();
+      const maxDx = Math.min(width - x - 1, height - y - 1);
 
-  matrix.forEach((row, y) => row.forEach((cell, x) => {
-    if (cell === '#' && y + 1 < matrix.length) {
-      for (let dx = 1; dx <= maxDistance; dx++) {
-        for (let dy = 0; dy <= maxDistance; dy++) {
-          (matrix[y + dy]?.[x + dx] === '#'
-            && matrix[y + dx]?.[x - dy] === '#'
-            && matrix[y + dy + dx]?.[x + dx - dy] === '#') ? set.add(`${x},${y}|${x + dx},${y + dy}|${x - dy},${y + dx}|${x + dx - dy},${y + dy + dx}`) : null
+      for (let dx = 1; dx <= maxDx; dx++) {
+        const maxDy = includeRotated
+          ? Math.min(x, height - y - dx - 1)
+          : 0;
+
+        for (let dy = 0; dy <= maxDy; dy++) {
+          if (
+            matrix[y + dy][x + dx] === '#' &&
+            matrix[y + dx][x - dy] === '#' &&
+            matrix[y + dx + dy][x + dx - dy] === '#'
+          ) {
+            count++;
+          }
         }
       }
     }
-  }))
+  });
 
-  return set.size;
+  return count;
 };
+
+const part1 = (rawInput: string) =>
+  countSquares(rawInput, false);
+
+const part2 = (rawInput: string) =>
+  countSquares(rawInput, true);
 
 run({
   part1: {
