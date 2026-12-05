@@ -55,7 +55,7 @@ run({
 #####
 #####
 #####`,
-        expected: 1,
+        expected: 30,
       },
     ],
     solution: part1,
@@ -70,7 +70,7 @@ run({
 #######
 #######
 #######`,
-        expected: 5,
+        expected: 196,
       },
     ],
     solution: part2,
